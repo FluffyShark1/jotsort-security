@@ -1,0 +1,23 @@
+name: Update stats
+
+on:
+  schedule:
+    - cron: "17 7 * * *"   # once a day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/update_stats.py
+      - name: Commit if the numbers changed
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name "FluffyShark1"
+          git config user.email "165212941+FluffyShark1@users.noreply.github.com"
+          git commit -am "Update stats"
+          git push
