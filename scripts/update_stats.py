@@ -21,8 +21,11 @@ if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", as_of):
     sys.exit(f"unexpected date: {as_of!r}")
 
 readme = open("README.md", encoding="utf-8").read()
-stats = (f"<!-- stats:start -->\n| Attackers reported to AbuseIPDB (last 90 days) | {reported} |\n"
-         f"| Addresses blocked automatically (last 90 days) | {blocked} |\n<!-- stats:end -->")
+stats = ("<!-- stats:start -->\n\n| | |\n|---|---|\n"
+         "| Layers of defense | 19, in five groups from the browser to the database |\n"
+         f"| Attackers reported to AbuseIPDB (last 90 days) | {reported} |\n"
+         f"| Addresses blocked automatically (last 90 days) | {blocked} |\n"
+         "| Passwords stored | 0 (sign-in is through Google) |\n\n<!-- stats:end -->")
 date = f"<!-- stats-date:start -->*Figures updated daily, rounded down. Last update: {as_of} (UTC).*<!-- stats-date:end -->"
 new = re.sub(r"<!-- stats:start -->.*?<!-- stats:end -->", stats, readme, flags=re.S)
 new = re.sub(r"<!-- stats-date:start -->.*?<!-- stats-date:end -->", date, new, flags=re.S)
