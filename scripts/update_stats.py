@@ -26,7 +26,7 @@ stats = ("<!-- stats:start -->\n\n| | |\n|---|---|\n"
          f"| Attackers reported to AbuseIPDB (last 90 days) | {reported} |\n"
          f"| Addresses blocked automatically (last 90 days) | {blocked} |\n"
          "| Passwords stored | 0 (sign-in is through Google) |\n\n<!-- stats:end -->")
-date = f"<!-- stats-date:start -->*Figures updated daily, rounded down. Last update: {as_of} (UTC).*<!-- stats-date:end -->"
+date = f"<!-- stats-date:start -->\n\n*Figures updated daily, rounded down. Last update: {as_of} (UTC).*\n\n<!-- stats-date:end -->"
 new = re.sub(r"<!-- stats:start -->.*?<!-- stats:end -->", stats, readme, flags=re.S)
 new = re.sub(r"<!-- stats-date:start -->.*?<!-- stats-date:end -->", date, new, flags=re.S)
 if new != readme:
